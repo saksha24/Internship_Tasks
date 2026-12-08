@@ -88,6 +88,14 @@ const [form, setForm] = useState({
   const validateForm = () => {
     const newErrors = {};
 
+    const focusFirstError = (newErrors) => {
+  const firstErrorField = Object.keys(newErrors)[0];
+
+  if (firstErrorField) {
+    document.getElementById(firstErrorField)?.focus();
+  }
+};
+
     if (!form.name.trim()) {
       newErrors.name = "Full name is required.";
     } else if (form.name.trim().length < 3) {
@@ -135,8 +143,10 @@ const [form, setForm] = useState({
     setSuccess("");
 
     if (!validateForm()) {
-      return;
-    }
+  const newErrors = validateForm();
+  focusFirstError(newErrors);
+  return;
+}
 
     const newInquiry = {
       ...form,

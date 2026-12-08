@@ -1,61 +1,104 @@
 
+/* =====================================
+   TRAVELVISTA - DESTINATION & PACKAGE CARDS
+   DAY 32 - UI/UX IMPROVEMENTS
+===================================== */
+
+/* Card Layout */
 .destination-card,
 .package-card {
-  background: white;
-  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-  transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+  width: 100%;
+  min-width: 0;
 }
 
 .destination-card:hover,
 .package-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 12px 25px rgba(0,0,0,0.13);
+  box-shadow: var(--shadow-lg);
 }
 
+/* Images */
 .card-image {
   height: 220px;
   position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
 }
 
 .card-image img,
 .package-card > img {
+  display: block;
   width: 100%;
   height: 220px;
   object-fit: cover;
+  transition: transform 0.4s ease;
 }
 
+.destination-card:hover .card-image img,
+.package-card:hover > img {
+  transform: scale(1.04);
+}
+
+/* Favorite Button */
 .favorite-btn {
   position: absolute;
   top: 15px;
   right: 15px;
-  background: white;
+  background: var(--surface);
   color: #dc2626;
-  border: none;
+  border: 1px solid transparent;
   border-radius: 50%;
   width: 40px;
   height: 40px;
   font-size: 23px;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition), background var(--transition);
+  z-index: 2;
+}
+
+.favorite-btn:hover {
+  background: var(--error-bg);
+  transform: scale(1.1);
 }
 
 .favorite-btn.selected {
-  background: #fee2e2;
+  background: var(--error-bg);
 }
 
+.favorite-btn:focus-visible {
+  outline: 3px solid rgba(220, 38, 38, 0.35);
+  outline-offset: 3px;
+}
+
+/* Card Content */
 .card-content,
 .package-content {
   padding: 20px;
+  overflow-wrap: break-word;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .category {
   display: inline-block;
-  background: #dbeafe;
-  color: #1d4ed8;
+  width: fit-content;
+  background: var(--primary-light);
+  color: var(--primary-dark);
   border-radius: 20px;
   padding: 5px 12px;
-  font-size: 12px;
+  font-size: var(--font-xs);
   font-weight: 700;
 }
 
@@ -63,15 +106,19 @@
 .package-content h3 {
   margin: 12px 0;
   font-size: 20px;
+  line-height: 1.4;
+  color: var(--text-primary);
 }
 
 .card-content p,
 .package-content p {
-  color: #64748b;
+  color: var(--text-secondary);
   line-height: 1.6;
   margin: 10px 0;
+  font-size: var(--font-sm);
 }
 
+/* Card Information */
 .card-info,
 .card-bottom,
 .package-bottom {
@@ -84,27 +131,281 @@
 }
 
 .card-info {
-  color: #64748b;
+  color: var(--text-secondary);
   font-size: 13px;
+}
+
+.card-bottom,
+.package-bottom {
+  margin-top: auto;
+  padding-top: 18px;
 }
 
 .card-bottom strong,
 .package-bottom strong {
-  color: #2563eb;
+  color: var(--primary);
   font-size: 17px;
 }
 
+/* Card Buttons */
 .card-bottom a,
 .package-bottom a {
-  background: #2563eb;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary);
   color: white;
   text-decoration: none;
-  padding: 10px 13px;
-  border-radius: 6px;
+  padding: 10px 15px;
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-sm);
   font-size: 13px;
+  font-weight: 600;
+  transition: background var(--transition), transform var(--transition),
+    box-shadow var(--transition);
 }
 
 .card-bottom a:hover,
 .package-bottom a:hover {
-  background: #1d4ed8;
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.card-bottom a:active,
+.package-bottom a:active {
+  transform: translateY(0);
+}
+
+.card-bottom a:focus-visible,
+.package-bottom a:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 3px;
+}
+
+/* Card Grid */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+  width: 100%;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .card-image,
+  .card-image img,
+  .package-card > img {
+    height: 190px;
+  }
+
+  .card-content,
+  .package-content {
+    padding: 17px;
+  }
+
+  .card-content h3,
+  .package-content h3 {
+    font-size: 18px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .destination-card,
+  .package-card {
+    border-radius: 12px;
+  }
+
+  .card-image,
+  .card-image img,
+  .package-card > img {
+    height: 210px;
+  }
+
+  .card-content,
+  .package-content {
+    padding: 16px;
+  }
+
+  .card-content h3,
+  .package-content h3 {
+    font-size: 18px;
+  }
+
+  .card-content p,
+  .package-content p {
+    font-size: 14px;
+  }
+
+  .favorite-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 21px;
+    top: 12px;
+    right: 12px;
+  }
+
+  .card-info,
+  .card-bottom,
+  .package-bottom {
+    gap: 12px;
+  }
+
+  .card-bottom a,
+  .package-bottom a {
+    padding: 10px 12px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 380px) {
+  .card-grid {
+    gap: 16px;
+  }
+
+  .card-image,
+  .card-image img,
+  .package-card > img {
+    height: 175px;
+  }
+
+  .card-content,
+  .package-content {
+    padding: 13px;
+  }
+
+  .card-content h3,
+  .package-content h3 {
+    font-size: 17px;
+  }
+
+  .card-bottom,
+  .package-bottom {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .card-bottom a,
+  .package-bottom a {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* Reduce motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .destination-card,
+  .package-card,
+  .card-image img,
+  .package-card > img,
+  .favorite-btn,
+  .card-bottom a,
+  .package-bottom a {
+    transition: none;
+  }
+
+  .destination-card:hover,
+  .package-card:hover,
+  .card-image img:hover,
+  .package-card:hover > img {
+    transform: none;
+  }
+}
+
+
+/* Day 32 - Consistent Destination & Package Card Alignment */
+
+.destination-card,
+.package-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.card-image {
+  width: 100%;
+  height: 220px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.card-image img,
+.package-card > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-content,
+.package-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-content h3,
+.package-content h3 {
+  min-height: 52px;
+}
+
+.card-content > p,
+.package-content > p {
+  line-height: 1.6;
+}
+
+.card-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.card-bottom,
+.package-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+.package-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.package-highlights {
+  margin-top: 16px;
+}
+
+.package-highlights ul {
+  padding-left: 20px;
+  line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+  .card-image {
+    height: 200px;
+  }
+
+  .card-content h3,
+  .package-content h3 {
+    min-height: auto;
+  }
 }

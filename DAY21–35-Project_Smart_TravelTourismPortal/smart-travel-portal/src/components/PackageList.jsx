@@ -2,7 +2,7 @@
 import React from "react";
 import PackageCard from "./PackageCard";
 
-function PackageList({ packages }) {
+function PackageList({ packages = [] }) {
   return (
     <div className="card-grid">
       {packages.length > 0 ? (
@@ -13,9 +13,13 @@ function PackageList({ packages }) {
           />
         ))
       ) : (
-        <p className="no-results">
-          No tour packages available.
-        </p>
+        <div className="no-results">
+          <h3>No Packages Available</h3>
+          <p>
+            Currently, there are no tour packages available.
+            Please check back later.
+          </p>
+        </div>
       )}
     </div>
   );

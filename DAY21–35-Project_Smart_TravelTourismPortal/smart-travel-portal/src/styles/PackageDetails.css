@@ -745,3 +745,261 @@
     text-align: center;
   }
 }
+
+/* =====================================
+   DAY 31 - RESPONSIVE PACKAGE DETAILS
+===================================== */
+
+/* Tablet - 900px */
+@media (max-width: 900px) {
+  .pd-breadcrumb {
+    padding: 18px 20px;
+  }
+
+  .pd-hero {
+    width: calc(100% - 40px);
+    height: 350px;
+  }
+
+  .pd-main-container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .pd-booking-card {
+    position: static;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .pd-highlights {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pd-bottom-cta {
+    margin: 35px 20px 0;
+  }
+}
+
+/* Mobile - 600px */
+@media (max-width: 600px) {
+  .package-details-page {
+    padding-bottom: 35px;
+  }
+
+  .pd-breadcrumb {
+    padding: 15px 16px;
+    gap: 7px;
+    font-size: 12px;
+  }
+
+  .pd-hero {
+    width: calc(100% - 24px);
+    height: 280px;
+    margin: 0 auto 28px;
+    border-radius: 13px;
+  }
+
+  .pd-hero-overlay {
+    background: linear-gradient(
+      0deg,
+      rgba(8, 20, 42, 0.9),
+      rgba(8, 20, 42, 0.15)
+    );
+  }
+
+  .pd-hero-content {
+    left: 18px;
+    right: 15px;
+    bottom: 22px;
+  }
+
+  .pd-category {
+    padding: 6px 12px;
+    font-size: 11px;
+    margin-bottom: 10px;
+  }
+
+  .pd-hero-content h1 {
+    font-size: clamp(23px, 7vw, 30px);
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+  }
+
+  .pd-hero-content p {
+    font-size: 13px;
+    gap: 5px;
+    margin-bottom: 0;
+  }
+
+  .pd-main-container {
+    padding: 0 12px;
+    gap: 18px;
+  }
+
+  .pd-left-content {
+    gap: 18px;
+    min-width: 0;
+  }
+
+  .pd-section-card {
+    padding: 20px 16px;
+    border-radius: 13px;
+  }
+
+  .pd-section-heading {
+    gap: 11px;
+    margin-bottom: 18px;
+  }
+
+  .pd-heading-icon {
+    width: 42px;
+    height: 42px;
+    font-size: 19px;
+    border-radius: 10px;
+  }
+
+  .pd-section-heading h2 {
+    font-size: 18px;
+  }
+
+  .pd-section-heading p {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .pd-description {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .pd-highlights {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .pd-highlight {
+    padding: 14px;
+  }
+
+  .pd-inclusions-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .pd-inclusion-item {
+    font-size: 13px;
+    padding: 11px;
+  }
+
+  .pd-itinerary-item {
+    gap: 13px;
+    padding-bottom: 22px;
+  }
+
+  .pd-day-number {
+    width: 36px;
+    height: 36px;
+    font-size: 13px;
+  }
+
+  .pd-itinerary-item:not(:last-child)::before {
+    left: 17px;
+    top: 38px;
+  }
+
+  .pd-day-content h3 {
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  .pd-booking-card {
+    padding: 21px 17px;
+    border-radius: 13px;
+  }
+
+  .pd-booking-top h2 {
+    font-size: 29px;
+  }
+
+  .pd-booking-details div {
+    font-size: 12px;
+  }
+
+  .pd-booking-details strong {
+    overflow-wrap: anywhere;
+  }
+
+  .pd-bottom-cta {
+    margin: 28px 12px 0;
+    padding: 23px 18px;
+    gap: 18px;
+    border-radius: 13px;
+  }
+
+  .pd-bottom-cta h2 {
+    font-size: 20px;
+    line-height: 1.4;
+  }
+
+  .pd-bottom-cta p {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .pd-cta-button {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+  }
+}
+
+/* Small Mobile - 380px */
+@media (max-width: 380px) {
+  .pd-breadcrumb {
+    padding-left: 12px;
+    padding-right: 12px;
+    font-size: 11px;
+  }
+
+  .pd-hero {
+    height: 250px;
+  }
+
+  .pd-hero-content {
+    left: 14px;
+    right: 12px;
+    bottom: 17px;
+  }
+
+  .pd-hero-content h1 {
+    font-size: 23px;
+  }
+
+  .pd-hero-content p {
+    font-size: 11px;
+  }
+
+  .pd-main-container {
+    padding: 0 10px;
+  }
+
+  .pd-section-card {
+    padding: 17px 13px;
+  }
+
+  .pd-section-heading h2 {
+    font-size: 16px;
+  }
+
+  .pd-booking-card {
+    padding: 18px 14px;
+  }
+
+  .pd-bottom-cta {
+    margin-left: 10px;
+    margin-right: 10px;
+    padding: 20px 14px;
+  }
+}

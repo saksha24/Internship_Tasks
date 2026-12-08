@@ -1,7 +1,157 @@
 
 [
+{
+  "id": 1,
+  "slug": "ladakh",
+  "name": "Ladakh",
+  "country": "India",
+  "category": "Mountain",
+  "rating": 4.9,
+  "duration": "6 Days / 5 Nights",
+  "price": 18999,
+  "bestTime": "May to September",
+  "image": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee",
+  "description": "Ladakh is a beautiful high-altitude destination known for its dramatic mountains, peaceful monasteries and breathtaking lakes.",
+  "attractions": [
+    "Pangong Lake",
+    "Nubra Valley",
+    "Magnetic Hill",
+    "Thiksey Monastery"
+  ],
+  "activities": [
+    "Mountain Biking",
+    "Camping",
+    "River Rafting",
+    "Photography"
+  ]
+},
+{
+  "id": 2,
+  "slug": "meghalaya",
+  "name": "Meghalaya",
+  "country": "India",
+  "category": "Nature",
+  "rating": 4.8,
+  "duration": "5 Days / 4 Nights",
+  "price": 14999,
+  "bestTime": "October to April",
+  "image": "https://images.unsplash.com/photo-1472396961693-142e6e269027",
+  "description": "Meghalaya is famous for its green hills, beautiful waterfalls, living root bridges and crystal-clear rivers.",
+  "attractions": [
+    "Dawki River",
+    "Living Root Bridges",
+    "Nohkalikai Falls",
+    "Mawlynnong"
+  ],
+  "activities": [
+    "Trekking",
+    "Boating",
+    "Nature Photography",
+    "Waterfall Exploration"
+  ]
+},
+{
+  "id": 3,
+  "slug": "udaipur",
+  "name": "Udaipur",
+  "country": "India",
+  "category": "Heritage",
+  "rating": 4.7,
+  "duration": "3 Days / 2 Nights",
+  "price": 8499,
+  "bestTime": "September to March",
+  "image": "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2",
+  "description": "Udaipur is known as the City of Lakes and offers beautiful palaces, royal architecture and traditional Rajasthani culture.",
+  "attractions": [
+    "City Palace",
+    "Lake Pichola",
+    "Jag Mandir",
+    "Saheliyon Ki Bari"
+  ],
+  "activities": [
+    "Boat Rides",
+    "Heritage Tours",
+    "Shopping",
+    "Cultural Shows"
+  ]
+},
+{
+  "id": 4,
+  "slug": "dubai",
+  "name": "Dubai",
+  "country": "UAE",
+  "category": "International",
+  "rating": 4.9,
+  "duration": "5 Days / 4 Nights",
+  "price": 49999,
+  "bestTime": "November to March",
+  "image": "https://images.unsplash.com/photo-1512453979798-5ea266f8880c",
+  "description": "Dubai is a modern city famous for its impressive skyline, luxury shopping, desert adventures and iconic landmarks.",
+  "attractions": [
+    "Burj Khalifa",
+    "Dubai Mall",
+    "Palm Jumeirah",
+    "Museum of the Future"
+  ],
+  "activities": [
+    "Desert Safari",
+    "Shopping",
+    "Skydiving",
+    "Dhow Cruise"
+  ]
+},
+{
+  "id": 5,
+  "slug": "switzerland",
+  "name": "Switzerland",
+  "country": "Switzerland",
+  "category": "International",
+  "rating": 5.0,
+  "duration": "7 Days / 6 Nights",
+  "price": 129999,
+  "bestTime": "June to September",
+  "image": "https://images.unsplash.com/photo-1531366936337-7c912a4589a7",
+  "description": "Switzerland is a dream destination featuring snow-covered mountains, peaceful lakes, charming villages and scenic train journeys.",
+  "attractions": [
+    "Jungfraujoch",
+    "Interlaken",
+    "Lake Geneva",
+    "Mount Titlis"
+  ],
+  "activities": [
+    "Skiing",
+    "Mountain Excursions",
+    "Train Journeys",
+    "Paragliding"
+  ]
+},
+{
+  "id": 6,
+  "slug": "maldives",
+  "name": "Maldives",
+  "country": "Maldives",
+  "category": "International",
+  "rating": 4.9,
+  "duration": "5 Days / 4 Nights",
+  "price": 69999,
+  "bestTime": "November to April",
+  "image": "https://images.unsplash.com/photo-1514282401047-d79a71a590e8",
+  "description": "The Maldives is a tropical paradise known for its turquoise waters, coral reefs, luxury island resorts and beautiful beaches.",
+  "attractions": [
+    "Male Island",
+    "Maafushi Island",
+    "Banana Reef",
+    "Vaadhoo Island"
+  ],
+  "activities": [
+    "Snorkeling",
+    "Scuba Diving",
+    "Island Hopping",
+    "Sunset Cruises"
+  ]
+},
   {
-    "id": 1,
+    "id": 7,
     "slug": "goa",
     "name": "Goa",
     "country": "India",
@@ -22,7 +172,7 @@
     }
   },
   {
-    "id": 2,
+    "id": 8,
     "slug": "manali",
     "name": "Manali",
     "country": "India",
@@ -43,7 +193,7 @@
     }
   },
   {
-    "id": 3,
+    "id": 9,
     "slug": "jaipur",
     "name": "Jaipur",
     "country": "India",
@@ -64,7 +214,7 @@
     }
   },
   {
-    "id": 4,
+    "id": 10,
     "slug": "kerala",
     "name": "Kerala",
     "country": "India",
@@ -85,7 +235,7 @@
     }
   },
   {
-    "id": 5,
+    "id": 11,
     "slug": "paris",
     "name": "Paris",
     "country": "France",
@@ -106,7 +256,7 @@
     }
   },
   {
-    "id": 6,
+    "id": 12,
     "slug": "bali",
     "name": "Bali",
     "country": "Indonesia",

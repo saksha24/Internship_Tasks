@@ -1,24 +1,45 @@
 
+/* =====================================
+   TRAVELVISTA - HEADER & NAVIGATION
+   DAY 32 - UI/UX IMPROVEMENTS
+===================================== */
+
+/* Header */
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 18px 6%;
-  background: white;
-  box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
   z-index: 1000;
 }
 
+/* Header Top */
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Logo */
 .logo {
   font-size: 27px;
   font-weight: 800;
-  color: #2563eb;
+  color: var(--primary);
   text-decoration: none;
   white-space: nowrap;
+  transition: color var(--transition);
 }
 
+.logo:hover {
+  color: var(--primary-dark);
+}
+
+/* Navigation */
 .navbar {
   display: flex;
   align-items: center;
@@ -26,39 +47,164 @@
 }
 
 .navbar a {
+  position: relative;
   color: #334155;
   text-decoration: none;
   font-size: 14px;
   font-weight: 600;
+  transition: color var(--transition);
+}
+
+.navbar a:not(.contact-nav)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  transition: width var(--transition);
+}
+
+.navbar a:not(.contact-nav):hover::after,
+.navbar a:not(.contact-nav).active::after {
+  width: 100%;
 }
 
 .navbar a:hover,
 .navbar a.active {
-  color: #2563eb;
+  color: var(--primary);
 }
 
+.navbar a:focus-visible,
+.logo:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 5px;
+  border-radius: 4px;
+}
+
+/* Contact Navigation Button */
 .navbar .contact-nav {
-  background: #2563eb;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--primary);
   color: white;
   padding: 12px 18px;
-  border-radius: 7px;
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-sm);
+  transition: background var(--transition), transform var(--transition),
+    box-shadow var(--transition);
 }
 
 .navbar .contact-nav:hover,
 .navbar .contact-nav.active {
-  background: #1d4ed8;
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
   color: white;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
 }
 
-@media(max-width: 900px) {
+/* Hamburger Button */
+.menu-toggle {
+  display: none;
+  border: none;
+  background: transparent;
+  color: var(--primary);
+  font-size: 28px;
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition), color var(--transition);
+}
+
+.menu-toggle:hover {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+}
+
+.menu-toggle:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 3px;
+}
+
+/* Tablet and Mobile */
+@media (max-width: 900px) {
   .header {
-    flex-direction: column;
-    gap: 18px;
+    display: block;
+    padding: 15px 5%;
+  }
+
+  .header-top {
+    width: 100%;
+  }
+
+  .menu-toggle {
+    display: block;
   }
 
   .navbar {
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 16px;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    width: 100%;
+    padding-top: 15px;
+  }
+
+  .navbar.navbar-open {
+    display: flex;
+  }
+
+  .navbar a {
+    padding: 13px 10px;
+    border-bottom: 1px solid var(--border);
+    font-size: 15px;
+  }
+
+  .navbar a:not(.contact-nav)::after {
+    display: none;
+  }
+
+  .navbar a:not(.contact-nav):hover,
+  .navbar a:not(.contact-nav).active {
+    background: var(--primary-light);
+    border-radius: var(--radius-sm);
+  }
+
+  .navbar .contact-nav {
+    text-align: center;
+    margin-top: 12px;
+    border-radius: var(--radius-sm);
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .header {
+    padding: 13px 4%;
+  }
+
+  .logo {
+    font-size: 23px;
+  }
+
+  .menu-toggle {
+    font-size: 25px;
+  }
+
+  .navbar a {
+    font-size: 14px;
+    padding: 12px 8px;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .logo,
+  .navbar a,
+  .menu-toggle {
+    transition: none;
   }
 }

@@ -1,7 +1,12 @@
+
 import React from "react";
 import DestinationCard from "./DestinationCard";
 
-function DestinationList({ destinations, favorites, onToggleFavorite }) {
+function DestinationList({
+  destinations = [],
+  favorites = [],
+  onToggleFavorite
+}) {
   return (
     <div className="card-grid">
       {destinations.length > 0 ? (
@@ -14,9 +19,12 @@ function DestinationList({ destinations, favorites, onToggleFavorite }) {
           />
         ))
       ) : (
-        <p className="no-results">
-          No destinations found. Try another search.
-        </p>
+        <div className="no-results">
+          <h3>No Destinations Available</h3>
+          <p>
+            No destinations found. Try another search.
+          </p>
+        </div>
       )}
     </div>
   );

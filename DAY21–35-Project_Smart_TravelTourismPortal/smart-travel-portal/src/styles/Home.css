@@ -687,3 +687,171 @@
     animation: none;
   }
 }
+
+/* ============ DAY 30: DYNAMIC DASHBOARD STATS ============ */
+
+.stat {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 22px 12px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  transition: transform 0.3s ease;
+}
+
+.stat:hover {
+  transform: translateY(-5px);
+}
+
+.stat-icon {
+  display: block;
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+/* ============ CATEGORY SECTION ============ */
+
+.category-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 90px 6% 20px;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 22px;
+}
+
+.category-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 30px 20px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  text-decoration: none;
+  color: #0f172a;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 35px rgba(15, 23, 42, 0.12);
+  border-color: #0ea5a4;
+}
+
+.category-icon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  font-size: 34px;
+  border-radius: 20px;
+  background: #eaf7f7;
+  margin-bottom: 18px;
+}
+
+.category-card h3 {
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+
+.category-card p {
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+.category-card small {
+  color: #0b7f7e;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* ============ QUICK NAVIGATION ============ */
+
+.home-quick-navigation {
+  max-width: 1200px;
+  margin: 90px auto 0;
+  padding: 35px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  background: #ffffff;
+  border-radius: 22px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+}
+
+.home-quick-navigation h2 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.quick-navigation-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.quick-navigation-links a {
+  text-decoration: none;
+  color: #0b7f7e;
+  border: 1px solid #0ea5a4;
+  border-radius: 30px;
+  padding: 10px 17px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.quick-navigation-links a:hover {
+  background: #0ea5a4;
+  color: #ffffff;
+}
+
+.home-empty-message {
+  text-align: center;
+  padding: 30px;
+  color: #64748b;
+}
+
+/* ============ RESPONSIVE DAY 30 ============ */
+
+@media (max-width: 700px) {
+  .category-section {
+    padding-top: 60px;
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .category-card {
+    padding: 22px 12px;
+  }
+
+  .home-quick-navigation {
+    margin: 60px 15px 0;
+    padding: 25px 20px;
+  }
+
+  .quick-navigation-links {
+    width: 100%;
+  }
+
+  .quick-navigation-links a {
+    flex: 1 1 40%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .category-grid {
+    grid-template-columns: 1fr;
+  }
+}

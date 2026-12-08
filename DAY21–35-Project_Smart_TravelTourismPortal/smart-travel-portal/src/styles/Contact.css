@@ -545,3 +545,172 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ============ DAY 31: RESPONSIVE CONTACT FORM ============ */
+
+/* Tablet improvements */
+@media (max-width: 980px) {
+  .cv-layout {
+    width: 100%;
+    gap: 24px;
+  }
+
+  .cv-info {
+    padding: 28px 24px;
+  }
+
+  .cv-form {
+    min-width: 0;
+  }
+}
+
+/* Mobile improvements */
+@media (max-width: 640px) {
+  .cv-hero {
+    padding: 55px 16px 120px;
+  }
+
+  .cv-hero h1 {
+    font-size: clamp(2rem, 8vw, 2.6rem);
+  }
+
+  .cv-hero p {
+    font-size: 0.95rem;
+  }
+
+  .cv-hero-stats {
+    gap: 18px 24px;
+  }
+
+  .cv-layout {
+    width: 100%;
+    padding: 0 12px 45px;
+    gap: 20px;
+  }
+
+  .cv-info,
+  .cv-form {
+    width: 100%;
+    min-width: 0;
+    border-radius: 15px;
+  }
+
+  .cv-info {
+    padding: 24px 18px;
+  }
+
+  .cv-form {
+    padding: 22px 16px;
+  }
+
+  .cv-form-head h2 {
+    font-size: 1.4rem;
+  }
+
+  .cv-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+
+  .cv-form input,
+  .cv-form select,
+  .cv-form textarea {
+    width: 100%;
+    min-width: 0;
+    font-size: 16px;
+  }
+
+  .cv-stepper {
+    width: 100%;
+  }
+
+  .cv-stepper input {
+    min-width: 0;
+  }
+
+  .cv-submit {
+    width: 100%;
+    padding: 14px 12px;
+    font-size: 0.95rem;
+  }
+
+  .cv-alert {
+    padding: 13px;
+    gap: 9px;
+  }
+
+  .cv-info-card p {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Small mobile improvements */
+@media (max-width: 380px) {
+  .cv-hero {
+    padding: 45px 12px 110px;
+  }
+
+  .cv-eyebrow {
+    font-size: 0.72rem;
+  }
+
+  .cv-hero-stats {
+    gap: 14px;
+  }
+
+  .cv-layout {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .cv-form {
+    padding: 19px 13px;
+  }
+
+  .cv-info {
+    padding: 21px 14px;
+  }
+
+  .cv-section legend {
+    font-size: 0.95rem;
+  }
+
+  .cv-stepper button {
+    width: 40px;
+  }
+}
+
+/* Day 32: Error and success message improvements */
+
+.cv-field-error {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  line-height: 1.5;
+}
+
+.cv-field.has-error input:focus,
+.cv-field.has-error select:focus,
+.cv-field.has-error textarea:focus {
+  border-color: var(--cv-error);
+  box-shadow: 0 0 0 4px rgba(214, 60, 74, 0.15);
+}
+
+.cv-alert {
+  position: relative;
+  line-height: 1.5;
+}
+
+.cv-alert-success {
+  border-left: 5px solid var(--cv-success);
+}
+
+.cv-alert-error {
+  border-left: 5px solid var(--cv-error);
+}
+
+.cv-alert-close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 4px;
+}

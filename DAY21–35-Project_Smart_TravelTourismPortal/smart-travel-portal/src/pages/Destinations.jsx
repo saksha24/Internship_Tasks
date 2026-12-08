@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import destinations from "../data/destinations.json";
+import { destinations } from "../data";
 import DestinationList from "../components/DestinationList";
 import "../styles/Pages.css";
 import "../styles/Designations.css";
